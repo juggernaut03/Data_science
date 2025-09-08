@@ -1,0 +1,67 @@
+# Data Science Project .gitignore
+
+# Data files
+*.csv
+*.xlsx
+*.json
+*.pkl
+*.h5
+*. feather
+*.parquet
+
+# Model files
+*.pkl
+*.joblib
+*.h5
+*.pb
+*.onnx
+*.tflite
+
+# Logs
+*.log
+logs/
+tensorboard_logs/
+
+# Environment
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# DVC (only ignore cache, keep .dvc files)
+.dvc/tmp/
+.dvc/cache/
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# Documentation builds
+docs/_build/
