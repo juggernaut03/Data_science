@@ -1,0 +1,65 @@
+# DVC Pipeline Configuration for Experiment 2: Data Profiling, Cleaning & Feature Engineering
+# This file defines the data processing pipeline for experiment_2
+
+stages:
+  # Data Profiling Stage
+  data_profiling:
+    cmd: python3 data_profiling.py
+    deps:
+      - raw_data.csv
+      - data_profiling.py
+    outs:
+      - reports/data_profile_report.html
+      - reports/data_quality_report.json
+      - reports/business_patterns_report.json
+    metrics:
+      - reports/data_profiling_metrics.json
+
+  # Data Cleaning Stage
+  data_cleaning:
+    cmd: python3 data_cleaning.py
+    deps:
+      - raw_data.csv
+      - data_cleaning.py
+    outs:
+      - data/cleaned_business_report.csv
+      - reports/data_cleaning_report.json
+    metrics:
+      - reports/data_cleaning_metrics.json
+
+  # Feature Engineering Stage
+  feature_engineering:
+    cmd: python3 feature_engineering.py
+    deps:
+      - data/cleaned_business_report.csv
+      - feature_engineering.py
+    outs:
+      - data/feature_engineered_business_report.csv
+      - reports/feature_engineering_summary.json
+      - reports/feature_validation_report.json
+    metrics:
+      - reports/feature_engineering_metrics.json
+
+  # Schema Validation Stage
+  schema_validation:
+    cmd: python3 schema_validation.py
+    deps:
+      - data/feature_engineered_business_report.csv
+      - schema_validation.py
+    outs:
+      - reports/schema_validation_report.json
+    metrics:
+      - reports/schema_validation_metrics.json
+
+  # Final Quality Assurance
+  quality_assurance:
+    cmd: python3 quality_assurance.py
+    deps:
+      - data/feature_engineered_business_report.csv
+      - reports/schema_validation_report.json
+      - quality_assurance.py
+    outs:
+      - reports/final_quality_report.json
+      - data/production_ready_dataset.csv
+    metrics:
+      - reports/final_quality_metrics.json
