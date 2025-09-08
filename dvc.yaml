@@ -1,0 +1,70 @@
+# DVC Pipeline Configuration for Refund Rate Prediction Project
+# This file defines the data processing and modeling pipeline
+
+stages:
+  # Data Processing Stage
+  data_processing:
+    cmd: python scripts/data_processing.py
+    deps:
+      - BusinessReport-9-07-25.csv
+      - scripts/data_processing.py
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - data/processed/features.json
+    metrics:
+      - metrics/data_quality.json
+
+  # Feature Engineering Stage
+  feature_engineering:
+    cmd: python scripts/feature_engineering.py
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - scripts/feature_engineering.py
+    outs:
+      - data/features/train_features.csv
+      - data/features/test_features.csv
+      - data/features/feature_importance.json
+    metrics:
+      - metrics/feature_stats.json
+
+  # Model Training Stage
+  model_training:
+    cmd: python scripts/train_models.py
+    deps:
+      - data/features/train_features.csv
+      - data/features/test_features.csv
+      - scripts/train_models.py
+      - config/model_config.yaml
+    outs:
+      - models/refund_predictor.pkl
+      - models/model_artifacts/
+      - reports/model_comparison.html
+    metrics:
+      - metrics/model_performance.json
+      - metrics/feature_importance.json
+
+  # Model Evaluation Stage
+  model_evaluation:
+    cmd: python scripts/evaluate_model.py
+    deps:
+      - models/refund_predictor.pkl
+      - data/features/test_features.csv
+      - scripts/evaluate_model.py
+    metrics:
+      - metrics/evaluation_results.json
+      - metrics/confusion_matrix.json
+      - metrics/roc_curve.json
+
+  # Model Deployment Preparation
+  model_deployment:
+    cmd: python scripts/prepare_deployment.py
+    deps:
+      - models/refund_predictor.pkl
+      - scripts/prepare_deployment.py
+      - config/deployment_config.yaml
+    outs:
+      - deployment/model_package/
+      - deployment/api/
+      - docs/model_card.md
